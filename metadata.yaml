@@ -1,0 +1,25 @@
+name: astrbot_plugin_petpet
+display_name: 摸摸头生成器
+short_desc: 发送 /摸摸头 @群友 一键生成经典摸头杀动态 GIF 表情，支持速度、挤压、缩放、偏移、圆形、翻转与背景全参数配置。
+desc: |
+  群聊趣味娱乐插件（娱乐分组），复刻经典摸头杀（Petpet）5 帧动态 GIF 表情生成效果：
+  - 支持 /摸摸头 @群友（别名 /摸头、/rua、/petpet），亦支持 @机器人、输入 QQ 号、回复消息或直接附带图片，无参数时默认摸自己；
+  - 内置 4× 超采样离线高清 5 帧动漫手掌素材与纯本地 Pillow 渲染引擎，透明底逐帧清屏无重影无杂边，零外部生成接口依赖；
+  - 完整参考 toolwa.com/petpet 开放全部 GIF 参数（帧延迟/速度、挤压形变、缩放比例、X/Y 偏移、输出分辨率、圆形裁剪、镜像翻转、反手摸、透明/纯色背景），支持 WebUI 全局配置及聊天内快捷词与 key=value 临时覆盖；
+  - 默认输出纯净 GIF 表情方便群友收藏，支持可选互动文案模板、单人防刷屏冷却与 QQ 头像 LRU 内存缓存。
+version: v1.0.0
+author: 基米
+repo: https://github.com/invincibility707/astrbot_plugin_petpet
+category: entertainment
+astrbot_version: ">=4.0.0"
+support_platforms:
+  - aiocqhttp
+  - telegram
+  - discord
+tags:
+  - 娱乐
+  - 摸摸头
+  - 摸头杀
+  - petpet
+  - GIF
+  - 表情包

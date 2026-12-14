@@ -1,0 +1,136 @@
+{
+  "general": {
+    "description": "基础与冷却设置",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "description": "开启摸摸头功能",
+        "type": "bool",
+        "default": true,
+        "hint": "关闭后 /摸摸头 指令将提示功能已关闭。"
+      },
+      "cooldown_seconds": {
+        "description": "单人冷却时间（秒）",
+        "type": "int",
+        "default": 3,
+        "hint": "可设为 0–300。设为 0 关闭冷却；参数错误或拉图失败不会触发冷却。"
+      }
+    }
+  },
+  "gif": {
+    "description": "摸头 GIF 默认参数（参考 toolwa.com/petpet）",
+    "type": "object",
+    "items": {
+      "frame_delay_ms": {
+        "description": "每帧延迟（毫秒）",
+        "type": "int",
+        "default": 50,
+        "hint": "可设为 20–300，数值越小摸得越快（50ms≈20FPS，30ms 为快速，20ms 为鬼畜高速，85ms 为温柔慢摸）。"
+      },
+      "squish": {
+        "description": "挤压形变程度",
+        "type": "float",
+        "default": 1.0,
+        "hint": "可设为 0.0–2.5。1.0 为经典摸头杀弹性，0 表示不挤压，数值越大压得越扁。"
+      },
+      "scale": {
+        "description": "目标图像缩放比例",
+        "type": "float",
+        "default": 1.0,
+        "hint": "可设为 0.4–1.6。调整头像或图片在手掌下方的显示大小。"
+      },
+      "offset_x": {
+        "description": "目标水平位置偏移",
+        "type": "int",
+        "default": 0,
+        "hint": "可设为 -50–50（基于 112px 基准画布），负值向左、正值向右。"
+      },
+      "offset_y": {
+        "description": "目标垂直位置偏移",
+        "type": "int",
+        "default": 0,
+        "hint": "可设为 -50–50（基于 112px 基准画布），负值向上、正值向下。"
+      },
+      "resolution": {
+        "description": "输出 GIF 分辨率（像素）",
+        "type": "int",
+        "default": 128,
+        "hint": "输出正方形边长，可设为 64–512。推荐 128（体积小且清晰）或 256（高清大表情）。"
+      },
+      "circle_crop": {
+        "description": "圆形裁剪目标图像",
+        "type": "bool",
+        "default": true,
+        "hint": "开启后将头像或图片裁剪为圆形，更贴合 QQ 头像表情观感；关闭保留原图方形。"
+      },
+      "flip": {
+        "description": "水平镜像翻转目标图像",
+        "type": "bool",
+        "default": false,
+        "hint": "开启后左右翻转被摸的头像/图片（对应 toolwa 镜像开关）。"
+      },
+      "flip_hand": {
+        "description": "镜像翻转手掌方向（反手）",
+        "type": "bool",
+        "default": false,
+        "hint": "默认手掌从左上角伸出；开启后改为从右上角伸出抚摸。"
+      },
+      "background_mode": {
+        "description": "GIF 背景模式",
+        "type": "string",
+        "options": ["transparent", "solid"],
+        "labels": ["透明背景（推荐，适合表情收藏）", "纯色背景"],
+        "default": "transparent",
+        "hint": "透明背景采用逐帧清屏无重影编码；若希望更柔和边缘可切换为纯色背景。"
+      },
+      "background_color": {
+        "description": "纯色背景色号",
+        "type": "string",
+        "default": "#FFFFFF",
+        "hint": "仅当背景模式选择“纯色背景”时生效，填写 6 位十六进制颜色，如 #FFFFFF、#FFE4EE。"
+      }
+    }
+  },
+  "reply": {
+    "description": "回复样式设置",
+    "type": "object",
+    "items": {
+      "show_caption": {
+        "description": "发送 GIF 时附带文字文案",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭（只发纯 GIF 表情方便群友长按收藏）；开启后在 GIF 前附带下方文案。"
+      },
+      "caption_template": {
+        "description": "互动文案模板",
+        "type": "string",
+        "default": "摸了摸 {target} 的头~",
+        "hint": "支持占位符：{sender}（发送者昵称）、{target}（被摸对象昵称）。"
+      }
+    }
+  },
+  "cache": {
+    "description": "头像缓存与网络超时",
+    "type": "object",
+    "items": {
+      "avatar_cache_ttl_minutes": {
+        "description": "QQ 头像内存缓存时长（分钟）",
+        "type": "int",
+        "default": 30,
+        "hint": "可设为 0–1440。设为 0 关闭头像缓存。"
+      },
+      "avatar_cache_max_entries": {
+        "description": "QQ 头像缓存数量上限",
+        "type": "int",
+        "default": 128,
+        "hint": "可设为 0–512。超过上限时按 LRU 自动淘汰最久未使用的头像。"
+      },
+      "request_timeout_seconds": {
+        "description": "头像/图片下载超时（秒）",
+        "type": "int",
+        "default": 8,
+        "hint": "可设为 3–30。建连超时固定不超过 4 秒以防卡顿。"
+      }
+    }
+  }
+}
