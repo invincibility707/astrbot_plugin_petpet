@@ -1,11 +1,12 @@
 # 摸摸头生成器（astrbot_plugin_petpet）
 
-AstrBot **娱乐分组（`entertainment`）** 插件。发送 `/摸摸头 @某个人` 即可一键生成经典「摸头杀（Petpet）」动态 GIF 表情包，动效与参数设计参考 [摸头杀 GIF 生成器 - 工具哇在线工具集](https://toolwa.com/petpet/)。
+AstrBot **娱乐分组（`entertainment`）** 插件。发送 `/摸摸头 @某个人` 即可一键生成经典「摸头杀（Petpet）」动态 GIF 表情包，手掌素材、头像相对位置/大小、挤压形变曲线与手掌随动位移均精确对齐 [摸头杀 GIF 生成器 - 工具哇在线工具集](https://toolwa.com/petpet/)（源自经典 `benisland.neocities.org/petpet`）。
 
-内置离线高清 5 帧动漫手掌素材与纯本地 Pillow 透明无重影渲染引擎，无需依赖外部表情生成接口，响应迅速、开箱即用。
+内置 5 帧原版离线手掌素材与纯本地 Pillow 透明无重影渲染引擎，无需依赖外部表情生成接口，响应迅速、开箱即用。
 
 ## 功能特点
 
+- **原汁原味复刻**：采用与参考摸头网页一致的经典 5 帧写实手掌素材与精确相对位置/缩放/挤压/手掌下移公式（`spriteX=14`、`spriteY=20`、`scale=0.875`、`squish=1.25`、`delay=60ms`、`112px` 基准画布）。
 - **全能目标识别**：支持 `@群友`、`@机器人`、附带图片、回复消息（自动识别引用中的图片或对方头像）、直接输入 QQ 号，以及无参数时默认摸自己。
 - **全参数可配置**：支持在 AstrBot WebUI 中自定义帧延迟（速度）、挤压形变幅度、缩放比例、水平/垂直位置偏移、输出分辨率、圆形/方形裁剪、图像水平镜像、手掌反手方向、透明/纯色背景等全部参数。
 - **聊天内即时微调**：支持自然中文快捷词（如 `鬼畜`、`慢`、`方形`、`翻转`、`白底`）和 `key=value` 临时覆盖参数，无需反复进后台改配置。
@@ -43,13 +44,13 @@ AstrBot **娱乐分组（`entertainment`）** 插件。发送 `/摸摸头 @某�
 
 | 参数名（含别名） | 取值范围 | 说明 |
 | --- | --- | --- |
-| `速度` / `延迟` / `delay` / `ms` | `20` ~ `300` | 每帧延迟毫秒数，数值越小越快（默认 `50`） |
+| `速度` / `延迟` / `delay` / `ms` | `20` ~ `300` | 每帧延迟毫秒数，数值越小越快（默认 `60`） |
 | `帧率` / `fps` | `3` ~ `50` | 每秒帧数，会自动换算为每帧延迟 |
-| `挤压` / `形变` / `squish` | `0.0` ~ `2.5` | 手压下时头像压扁变形的幅度（默认 `1.0`） |
-| `缩放` / `scale` | `0.4` ~ `1.6` | 头像相对手掌的缩放比例（默认 `1.0`） |
-| `偏移x` / `ox` / `offset_x` | `-50` ~ `50` | 水平微调偏移量，负左正右（默认 `0`） |
-| `偏移y` / `oy` / `offset_y` | `-50` ~ `50` | 垂直微调偏移量，负上正下（默认 `0`） |
-| `尺寸` / `大小` / `size` / `resolution` | `64` ~ `512` | 输出 GIF 正方形边长像素（默认 `128`） |
+| `挤压` / `形变` / `squish` | `0.0` ~ `3.0` | 手压下时头像压扁变形的幅度（默认 `1.25`） |
+| `缩放` / `scale` | `0.2` ~ `2.0` | 头像相对手掌的缩放比例（默认 `0.875`） |
+| `偏移x` / `ox` / `offset_x` | `-60` ~ `60` | 水平微调偏移量，负左正右（默认 `0`） |
+| `偏移y` / `oy` / `offset_y` | `-60` ~ `60` | 垂直微调偏移量，负上正下（默认 `0`） |
+| `尺寸` / `大小` / `size` / `resolution` | `64` ~ `512` | 输出 GIF 正方形边长像素（默认 `112`） |
 | `圆形` / `circle` | `是`/`否` 或 `true`/`false` | 是否裁剪为圆形头像 |
 | `翻转` / `flip` | `是`/`否` 或 `true`/`false` | 是否水平镜像翻转目标图像 |
 | `反手` / `flip_hand` | `是`/`否` 或 `true`/`false` | 是否镜像翻转手掌（从右上角伸出） |
@@ -61,7 +62,7 @@ AstrBot **娱乐分组（`entertainment`）** 插件。发送 `/摸摸头 @某�
 /摸摸头 @某群友
 /摸头 @某群友 鬼畜
 /rua @某群友 方形 翻转 反手
-/摸摸头 10001 速度=25 挤压=1.6 尺寸=256 白底
+/摸摸头 10001 速度=25 挤压=1.8 尺寸=192 白底
 /petpet 温柔 背景=#FFE4EE 偏移y=-4
 ```
 
@@ -73,11 +74,11 @@ AstrBot **娱乐分组（`entertainment`）** 插件。发送 `/摸摸头 @某�
 | --- | --- | --- | --- |
 | 基础与冷却 | `enabled` | `true` | 是否启用摸摸头功能 |
 | 基础与冷却 | `cooldown_seconds` | `3` | 单人冷却秒数（`0`~`300`，`0` 关闭） |
-| GIF 默认参数 | `frame_delay_ms` | `50` | 每帧延迟毫秒（`20`~`300`，`50ms≈20FPS`） |
-| GIF 默认参数 | `squish` | `1.0` | 挤压形变程度（`0.0`~`2.5`） |
-| GIF 默认参数 | `scale` | `1.0` | 目标图像缩放比例（`0.4`~`1.6`） |
-| GIF 默认参数 | `offset_x` / `offset_y` | `0` / `0` | 水平与垂直偏移（`-50`~`50`） |
-| GIF 默认参数 | `resolution` | `128` | 输出正方形分辨率（`64`~`512`） |
+| GIF 默认参数 | `frame_delay_ms` | `60` | 每帧延迟毫秒（`20`~`300`，`60ms≈16FPS` 对齐原网页） |
+| GIF 默认参数 | `squish` | `1.25` | 挤压形变程度（`0.0`~`3.0`，对齐原网页默认） |
+| GIF 默认参数 | `scale` | `0.875` | 目标图像缩放比例（`0.2`~`2.0`，对齐原网页默认） |
+| GIF 默认参数 | `offset_x` / `offset_y` | `0` / `0` | 相对基准位置 `(14, 20)` 的水平/垂直偏移（`-60`~`60`） |
+| GIF 默认参数 | `resolution` | `112` | 输出正方形分辨率（`64`~`512`，`112` 为原网页原生尺寸） |
 | GIF 默认参数 | `circle_crop` | `true` | 默认圆形裁剪目标头像 |
 | GIF 默认参数 | `flip` | `false` | 默认水平镜像目标头像 |
 | GIF 默认参数 | `flip_hand` | `false` | 默认手掌镜像（从右上角摸） |
@@ -92,12 +93,12 @@ AstrBot **娱乐分组（`entertainment`）** 插件。发送 `/摸摸头 @某�
 ## 安装方式
 
 1. **通过 GitHub 仓库安装**：在 AstrBot WebUI 插件页填入仓库地址 `https://github.com/invincibility707/astrbot_plugin_petpet` 直接安装。
-2. **通过压缩包导入**：在 AstrBot WebUI 插件页上传 `astrbot_plugin_petpet-v1.0.0.zip`。
+2. **通过压缩包导入**：在 AstrBot WebUI 插件页上传 `astrbot_plugin_petpet-v1.1.0.zip`。
 3. **手动安装**：将整个 `astrbot_plugin_petpet` 目录放入 AstrBot 的 `data/plugins/` 下并重启 AstrBot，依赖将按 `requirements.txt` 自动安装。
 
 > 提示：更新插件图标后，如 WebUI 仍显示旧图标，请按 `Ctrl+F5` 强制刷新或重启 AstrBot。
 
 ## 开源许可与致谢
 
-- 动效灵感参考经典 Petpet Meme（[benisland.neocities.org/petpet](https://benisland.neocities.org/petpet/) 与 [toolwa.com/petpet](https://toolwa.com/petpet/)）。
-- 插件源码及配套手掌素材采用 [MIT License](./LICENSE) 开源。
+- 经典 5 帧写实手掌精灵素材与动效坐标公式参考并致谢 [benisland.neocities.org/petpet](https://benisland.neocities.org/petpet/)、[aDu/pet-pet-gif](https://github.com/aDu/pet-pet-gif)（ISC License）与 [toolwa.com/petpet](https://toolwa.com/petpet/)。
+- 插件源码采用 [MIT License](./LICENSE) 开源。

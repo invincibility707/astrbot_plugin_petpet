@@ -33,9 +33,9 @@ SPEED_PRESETS: Dict[str, int] = {
     "慢速": 85,
     "温柔": 85,
     "轻摸": 85,
-    "正常": 50,
-    "默认速度": 50,
-    "中速": 50,
+    "正常": 60,
+    "默认速度": 60,
+    "中速": 60,
     "快": 30,
     "快速": 30,
     "很快": 20,
@@ -115,7 +115,7 @@ def _apply_kv(params: GifParams, key: str, value: str) -> Tuple[GifParams, str]:
         except ValueError:
             return params, f"参数 `{key}` 需要填写 {MIN_SQUISH}~{MAX_SQUISH} 之间的数字。"
         if not (MIN_SQUISH <= num <= MAX_SQUISH):
-            return params, f"挤压幅度 `{v}` 超出范围，支持 {MIN_SQUISH}~{MAX_SQUISH}（默认 1.0）。"
+            return params, f"挤压幅度 `{v}` 超出范围，支持 {MIN_SQUISH}~{MAX_SQUISH}（默认 1.25）。"
         return replace(params, squish=num), ""
 
     if k in {"缩放", "比例", "scale"}:
@@ -124,7 +124,7 @@ def _apply_kv(params: GifParams, key: str, value: str) -> Tuple[GifParams, str]:
         except ValueError:
             return params, f"参数 `{key}` 需要填写 {MIN_SCALE}~{MAX_SCALE} 之间的数字。"
         if not (MIN_SCALE <= num <= MAX_SCALE):
-            return params, f"缩放比例 `{v}` 超出范围，支持 {MIN_SCALE}~{MAX_SCALE}（默认 1.0）。"
+            return params, f"缩放比例 `{v}` 超出范围，支持 {MIN_SCALE}~{MAX_SCALE}（默认 0.875）。"
         return replace(params, scale=num), ""
 
     if k in {"偏移x", "x偏移", "ox", "x", "offset_x"}:

@@ -5,14 +5,20 @@ from typing import Any, Mapping, Tuple
 
 _HEX_COLOR_RE = re.compile(r"^#?([0-9A-Fa-f]{6})$")
 
+# Canonical defaults aligned with benisland / toolwa petpet generator
+DEFAULT_DELAY_MS = 60
+DEFAULT_SQUISH = 1.25
+DEFAULT_SCALE = 0.875
+DEFAULT_RESOLUTION = 112
+
 MIN_DELAY_MS = 20
 MAX_DELAY_MS = 300
 MIN_SQUISH = 0.0
-MAX_SQUISH = 2.5
-MIN_SCALE = 0.4
-MAX_SCALE = 1.6
-MIN_OFFSET = -50
-MAX_OFFSET = 50
+MAX_SQUISH = 3.0
+MIN_SCALE = 0.2
+MAX_SCALE = 2.0
+MIN_OFFSET = -60
+MAX_OFFSET = 60
 MIN_RESOLUTION = 64
 MAX_RESOLUTION = 512
 
@@ -71,12 +77,12 @@ def hex_to_rgb(color: str) -> Tuple[int, int, int]:
 class GifParams:
     """Configurable parameters for Petpet GIF rendering."""
 
-    frame_delay_ms: int = 50
-    squish: float = 1.0
-    scale: float = 1.0
+    frame_delay_ms: int = DEFAULT_DELAY_MS
+    squish: float = DEFAULT_SQUISH
+    scale: float = DEFAULT_SCALE
     offset_x: int = 0
     offset_y: int = 0
-    resolution: int = 128
+    resolution: int = DEFAULT_RESOLUTION
     circle_crop: bool = True
     flip: bool = False
     flip_hand: bool = False
@@ -90,12 +96,16 @@ class GifParams:
         if bg_mode not in {"transparent", "solid"}:
             bg_mode = "transparent"
         return cls(
-            frame_delay_ms=clamp_int(data.get("frame_delay_ms"), 50, MIN_DELAY_MS, MAX_DELAY_MS),
-            squish=clamp_float(data.get("squish"), 1.0, MIN_SQUISH, MAX_SQUISH),
-            scale=clamp_float(data.get("scale"), 1.0, MIN_SCALE, MAX_SCALE),
+            frame_delay_ms=clamp_int(
+                data.get("frame_delay_ms"), DEFAULT_DELAY_MS, MIN_DELAY_MS, MAX_DELAY_MS
+            ),
+            squish=clamp_float(data.get("squish"), DEFAULT_SQUISH, MIN_SQUISH, MAX_SQUISH),
+            scale=clamp_float(data.get("scale"), DEFAULT_SCALE, MIN_SCALE, MAX_SCALE),
             offset_x=clamp_int(data.get("offset_x"), 0, MIN_OFFSET, MAX_OFFSET),
             offset_y=clamp_int(data.get("offset_y"), 0, MIN_OFFSET, MAX_OFFSET),
-            resolution=clamp_int(data.get("resolution"), 128, MIN_RESOLUTION, MAX_RESOLUTION),
+            resolution=clamp_int(
+                data.get("resolution"), DEFAULT_RESOLUTION, MIN_RESOLUTION, MAX_RESOLUTION
+            ),
             circle_crop=parse_bool(data.get("circle_crop"), True),
             flip=parse_bool(data.get("flip"), False),
             flip_hand=parse_bool(data.get("flip_hand"), False),

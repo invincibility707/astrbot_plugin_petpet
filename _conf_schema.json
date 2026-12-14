@@ -18,44 +18,44 @@
     }
   },
   "gif": {
-    "description": "摸头 GIF 默认参数（参考 toolwa.com/petpet）",
+    "description": "摸头 GIF 默认参数（对齐 toolwa.com/petpet）",
     "type": "object",
     "items": {
       "frame_delay_ms": {
         "description": "每帧延迟（毫秒）",
         "type": "int",
-        "default": 50,
-        "hint": "可设为 20–300，数值越小摸得越快（50ms≈20FPS，30ms 为快速，20ms 为鬼畜高速，85ms 为温柔慢摸）。"
+        "default": 60,
+        "hint": "可设为 20–300，数值越小摸得越快（60ms≈16FPS 为原网页默认，30ms 为快速，20ms 为鬼畜高速，85ms 为温柔慢摸）。"
       },
       "squish": {
         "description": "挤压形变程度",
         "type": "float",
-        "default": 1.0,
-        "hint": "可设为 0.0–2.5。1.0 为经典摸头杀弹性，0 表示不挤压，数值越大压得越扁。"
+        "default": 1.25,
+        "hint": "可设为 0.0–3.0。1.25 为原网页经典默认弹性，0 表示不挤压，数值越大压得越扁。"
       },
       "scale": {
         "description": "目标图像缩放比例",
         "type": "float",
-        "default": 1.0,
-        "hint": "可设为 0.4–1.6。调整头像或图片在手掌下方的显示大小。"
+        "default": 0.875,
+        "hint": "可设为 0.2–2.0。0.875 为原网页默认相对大小，调整头像在手掌下方的比例。"
       },
       "offset_x": {
         "description": "目标水平位置偏移",
         "type": "int",
         "default": 0,
-        "hint": "可设为 -50–50（基于 112px 基准画布），负值向左、正值向右。"
+        "hint": "可设为 -60–60（基于原网页 112px 基准画布的默认位置 x=14），负值向左、正值向右。"
       },
       "offset_y": {
         "description": "目标垂直位置偏移",
         "type": "int",
         "default": 0,
-        "hint": "可设为 -50–50（基于 112px 基准画布），负值向上、正值向下。"
+        "hint": "可设为 -60–60（基于原网页 112px 基准画布的默认位置 y=20），负值向上、正值向下。"
       },
       "resolution": {
         "description": "输出 GIF 分辨率（像素）",
         "type": "int",
-        "default": 128,
-        "hint": "输出正方形边长，可设为 64–512。推荐 128（体积小且清晰）或 256（高清大表情）。"
+        "default": 112,
+        "hint": "输出正方形边长，可设为 64–512。112 为原网页原生分辨率，也可设为 128 或 256 输出更大表情。"
       },
       "circle_crop": {
         "description": "圆形裁剪目标图像",

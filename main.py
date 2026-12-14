@@ -16,7 +16,7 @@ from .settings import GifParams, PluginSettings
 
 PLUGIN_ID = "astrbot_plugin_petpet"
 PLUGIN_DISPLAY_NAME = "摸摸头生成器"
-PLUGIN_VERSION = "v1.0.0"
+PLUGIN_VERSION = "v1.1.0"
 
 _CMD_WORDS = ("摸摸头", "摸头", "rua", "petpet")
 _CQ_AT_RE = re.compile(r"\[CQ:at,[^\]]+\]")
@@ -102,8 +102,8 @@ def _format_help_text(settings: PluginSettings) -> str:
         "\n"
         "【精细参数（key=value 临时覆盖）】\n"
         "• 速度=20~300（每帧毫秒，越小越快）或 帧率=3~50\n"
-        "• 挤压=0.0~2.5 | 缩放=0.4~1.6 | 尺寸=64~512\n"
-        "• 偏移x=-50~50 | 偏移y=-50~50 | 背景=#FFFFFF\n"
+        "• 挤压=0.0~3.0 | 缩放=0.2~2.0 | 尺寸=64~512\n"
+        "• 偏移x=-60~60 | 偏移y=-60~60 | 背景=#FFFFFF\n"
         "示例：/摸摸头 @群友 鬼畜 方形 挤压=1.5 尺寸=192\n"
         "\n"
         f"【当前默认配置】延迟 {g.frame_delay_ms}ms | 挤压 {g.squish:g} | 缩放 {g.scale:g} | "

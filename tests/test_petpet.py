@@ -36,6 +36,7 @@ from astrbot_plugin_petpet.main import PetpetPlugin  # noqa: E402
 from astrbot_plugin_petpet.petpet_render import (  # noqa: E402
     FRAME_COUNT,
     RenderError,
+    _compute_frame_layout,
     render_petpet_gif,
 )
 from astrbot_plugin_petpet.settings import GifParams, PluginSettings  # noqa: E402
@@ -85,8 +86,10 @@ class TestMetadataAndSettings(unittest.TestCase):
         self.assertTrue(defaults.enabled)
         self.assertEqual(defaults.cooldown_seconds, 3)
         self.assertFalse(defaults.show_caption)
-        self.assertEqual(defaults.gif.frame_delay_ms, 50)
-        self.assertEqual(defaults.gif.resolution, 128)
+        self.assertEqual(defaults.gif.frame_delay_ms, 60)
+        self.assertAlmostEqual(defaults.gif.squish, 1.25)
+        self.assertAlmostEqual(defaults.gif.scale, 0.875)
+        self.assertEqual(defaults.gif.resolution, 112)
         self.assertTrue(defaults.gif.circle_crop)
         self.assertEqual(defaults.gif.background_mode, "transparent")
 
@@ -96,7 +99,7 @@ class TestMetadataAndSettings(unittest.TestCase):
                 "gif": {
                     "frame_delay_ms": 5,
                     "squish": 9.9,
-                    "scale": 0.1,
+                    "scale": 0.05,
                     "offset_x": -999,
                     "offset_y": 999,
                     "resolution": 2048,
@@ -113,10 +116,10 @@ class TestMetadataAndSettings(unittest.TestCase):
         self.assertFalse(clamped.enabled)
         self.assertEqual(clamped.cooldown_seconds, 300)
         self.assertEqual(clamped.gif.frame_delay_ms, 20)
-        self.assertEqual(clamped.gif.squish, 2.5)
-        self.assertEqual(clamped.gif.scale, 0.4)
-        self.assertEqual(clamped.gif.offset_x, -50)
-        self.assertEqual(clamped.gif.offset_y, 50)
+        self.assertEqual(clamped.gif.squish, 3.0)
+        self.assertEqual(clamped.gif.scale, 0.2)
+        self.assertEqual(clamped.gif.offset_x, -60)
+        self.assertEqual(clamped.gif.offset_y, 60)
         self.assertEqual(clamped.gif.resolution, 512)
         self.assertFalse(clamped.gif.circle_crop)
         self.assertTrue(clamped.gif.flip)
@@ -182,6 +185,19 @@ class TestArgParser(unittest.TestCase):
 
 
 class TestGifRenderer(unittest.TestCase):
+    def test_web_reference_exact_frame_layout_parity(self) -> None:
+        # Exact match to benisland / toolwa main.js defaults (112px, squish=1.25, scale=0.875)
+        expected = [
+            (14, 20, 98, 98, 0),
+            (12, 33, 102, 84, 4),
+            (8, 40, 111, 78, 9),
+            (10, 33, 102, 84, 4),
+            (12, 20, 98, 98, 0),
+        ]
+        params = GifParams()
+        actual = [_compute_frame_layout(i, params) for i in range(FRAME_COUNT)]
+        self.assertEqual(actual, expected)
+
     def test_default_transparent_gif_structure_and_pixels(self) -> None:
         sample = _make_sample_png()
         gif_bytes = render_petpet_gif(sample, GifParams())
@@ -189,19 +205,19 @@ class TestGifRenderer(unittest.TestCase):
 
         with PILImage.open(BytesIO(gif_bytes)) as im:
             self.assertEqual(im.format, "GIF")
-            self.assertEqual(im.size, (128, 128))
+            self.assertEqual(im.size, (112, 112))
             self.assertEqual(im.n_frames, FRAME_COUNT)
-            self.assertEqual(im.info.get("duration"), 50)
+            self.assertEqual(im.info.get("duration"), 60)
             self.assertEqual(im.info.get("loop"), 0)
 
             im.seek(0)
             rgba = im.convert("RGBA")
             # Top-right corner should be fully transparent
-            self.assertEqual(rgba.getpixel((124, 4))[3], 0)
-            # Hand area (top-left/upper-middle) should be opaque
-            self.assertEqual(rgba.getpixel((40, 24))[3], 255)
+            self.assertEqual(rgba.getpixel((108, 2))[3], 0)
+            # Hand area (upper-left) should be opaque
+            self.assertEqual(rgba.getpixel((35, 30))[3], 255)
             # Avatar area (center-lower) should be opaque
-            self.assertEqual(rgba.getpixel((70, 90))[3], 255)
+            self.assertEqual(rgba.getpixel((64, 80))[3], 255)
 
     def test_solid_background_and_custom_size(self) -> None:
         sample = _make_sample_png(size=(200, 120))  # non-square input
@@ -231,7 +247,7 @@ class TestGifRenderer(unittest.TestCase):
         g_hand = render_petpet_gif(sample, GifParams(flip_hand=True))
         g_extreme = render_petpet_gif(
             sample,
-            GifParams(squish=2.5, scale=1.6, offset_x=-50, offset_y=-50, resolution=96),
+            GifParams(squish=3.0, scale=2.0, offset_x=-60, offset_y=-60, resolution=96),
         )
         self.assertNotEqual(g_normal, g_flip)
         self.assertNotEqual(g_normal, g_hand)
